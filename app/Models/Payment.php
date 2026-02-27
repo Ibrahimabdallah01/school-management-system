@@ -30,4 +30,9 @@ class Payment extends SchoolAwareModel
     {
         return $this->belongsTo(User::class, 'received_by');
     }
+
+    public function feeInvoice(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+    return $this->belongsTo(\App\Models\FeeInvoice::class, 'fee_invoice_id');
+    }
 }
